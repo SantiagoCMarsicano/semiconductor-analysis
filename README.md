@@ -95,7 +95,7 @@ Main sources include:
 - **CompaniesMarketCap** — 2025 market capitalization.
 - **OECD, NBER, academic papers, and industry reports** — contextual and supporting literature.
 
-Raw datasets used by the R workflow are stored in [`data/raw/`](data/raw/). Supporting literature and industry reports are available in [`references/`](references/).
+Raw datasets used by the R workflow are stored in [`data/raw/`](data/raw/). Supporting literature and industry reports are listed in [`references/`](references/README.md).
 
 ---
 
