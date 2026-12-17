@@ -1,76 +1,37 @@
-# Global Semiconductor Industry (2010–2025)
+**English** | [Español](README_ES.md)
 
-An exploratory data analysis of the global semiconductor industry, developed in **R**, covering market growth, regional dynamics, related technology markets, and the evolution of selected leading firms between 2010 and 2025.
+# Semiconductors I — The global semiconductor industry (2010–2025)
 
-The project combines data cleaning, transformation, descriptive analysis, visualization, validation checks, and a full analytical report.
+Worldwide semiconductor sales rose from about **USD 298 billion in 2010 to USD 796 billion in 2025**. How did that growth vary across regions and companies? In this exploratory study, I use **R** to compare shipment destinations, related technology markets and five firms at different stages of the semiconductor value chain.
 
-> **Full report:** [`report/semiconductor_industry_2010_2025.pdf`](report/semiconductor_industry_2010_2025.pdf)  
-> The report is currently available in Spanish.
+[Full report in Spanish (PDF)](report/semiconductor_industry_2010_2025.pdf) · [R script](R/semiconductor_part_A_analysis.R) · [All 12 figures in English](figures/EN/)
 
----
+## Key findings
 
-## Project Overview
+| Dimension | Finding |
+|---|---|
+| Regional sales | Japan and Asia Pacific together accounted for the largest share of worldwide sales throughout the period. Their combined share fell from about 69% in 2010 to 61% in 2025. |
+| Related markets | From 2012 to 2025, semiconductor sales in current dollars grew faster than the number of smartphones shipped worldwide. The comparison also tracks global video game revenue. |
+| Company revenue | NVIDIA and TSMC increased their shares of the five firms’ combined revenue between 2011 and 2025. Intel’s share fell sharply. |
+| Valuation | The relationship between market capitalization and annual revenue varied widely across firms in 2025. NVIDIA stood out for its high valuation relative to sales. |
 
-The semiconductor industry has become a central component of the global technology economy. This project studies how the sector evolved between 2010 and 2025 through three complementary levels of analysis:
+## Selected figures
 
-- **Industry level:** global semiconductor sales and major market events.
-- **Regional level:** changes in the relative weight of East and West.
-- **Firm level:** revenue growth, revenue shares, and market capitalization for NVIDIA, AMD, Intel, TSMC, and ASML.
+### Worldwide semiconductor sales, 2010–2025
 
-The analysis also compares semiconductor market growth with two related technology markets: **smartphone shipments** and **global gaming revenues**.
+![Annual worldwide sales in current US dollars](figures/EN/figure_01_global_semiconductor_sales_EN.png)
 
-The project is intentionally **exploratory and descriptive**. It identifies trends, structural changes, and visual associations without making causal claims.
+### Share of the five firms’ combined revenue, 2011 and 2025
 
----
+![Changes in each firm’s share of combined revenue](figures/EN/figure_10_company_revenue_share_EN.png)
 
-## Main Questions
+### Market capitalization and annual revenue, 2025
 
-The analysis addresses the following questions:
+![Market capitalization and annual revenue for the five firms](figures/EN/figure_12_market_cap_vs_revenue_EN.png)
 
-- How much did global semiconductor sales grow between 2010 and 2025?
-- How did the regional structure of the industry change?
-- How did semiconductor growth compare with smartphones and gaming?
-- Did the selected firms benefit equally from industry expansion?
-- How did the relative economic weight of the selected firms change?
-- How does 2025 market capitalization compare with company revenues?
+## Companies in the study
 
----
-
-## Key Findings
-
-- Global semiconductor sales increased from approximately **USD 298 billion in 2010** to **USD 796 billion in 2025**.
-- East Asia remained the dominant macro-region throughout the period, although its share declined from approximately **69% to 61%**, while the Western share increased.
-- Semiconductor sales grew substantially faster than global smartphone shipments over the common comparison period.
-- The five selected firms followed very different trajectories. **NVIDIA and TSMC gained substantial relative weight**, while **Intel's share of combined selected-company revenue declined sharply**.
-- By 2025, market capitalization differed considerably from current revenue scale, particularly for NVIDIA, illustrating the importance of market expectations, technological positioning, and anticipated future growth.
-
-These results should be interpreted as descriptive evidence rather than causal estimates.
-
----
-
-## Selected Visualizations
-
-### Global semiconductor sales
-
-![Global semiconductor sales](figures/EN/figure_01_global_semiconductor_sales_EN.png)
-
-### Revenue share transformation among selected firms
-
-![Company revenue share](figures/EN/figure_10_company_revenue_share_EN.png)
-
-### Market capitalization vs. revenue
-
-![Market capitalization vs revenue](figures/EN/figure_12_market_cap_vs_revenue_EN.png)
-
-The repository contains **12 figures in English and 12 in Spanish**.
-
----
-
-## Companies Analyzed
-
-The firm-level analysis focuses on five strategically relevant companies occupying different positions in the semiconductor value chain:
-
-| Company | Country / Region | Main role |
+| Company | Country or region | Main activity |
 |---|---|---|
 | NVIDIA | United States | Chip design |
 | AMD | United States | Chip design |
@@ -78,166 +39,40 @@ The firm-level analysis focuses on five strategically relevant companies occupyi
 | TSMC | Taiwan | Semiconductor manufacturing |
 | ASML | Netherlands | Lithography equipment |
 
-The sample is selective and is not intended to represent the entire semiconductor industry.
+## Data and methods
 
----
+| Figures | Sources | Analysis |
+|---|---|---|
+| 1–5 | World Semiconductor Trade Statistics (WSTS) | Worldwide sales, regional sales and shares, indexed growth and changes between 2010 and 2025. |
+| 6–7 | WSTS, IDC and Newzoo | Growth indices (2012 = 100) and scatterplots comparing semiconductor sales, smartphone shipments and video game revenue. |
+| 8–10 | Annual reports and financial statements | Company revenue indices (2011 = 100), revenue levels and shares of the group total in 2011 and 2025. |
+| 11–12 | CompaniesMarketCap and company financial statements | Market capitalization and its relationship to annual revenue in 2025. |
 
-## Data Sources
+I grouped WSTS shipment destinations into **East** (Japan and Asia Pacific) and **West** (the Americas and Europe). I used fixed-base indices to compare growth across series measured in different units. Each company’s revenue share uses the combined revenue of the five firms as its denominator.
 
-The project combines public, industry, and company-level data.
+[Raw data](data/raw/) · [Academic papers and industry reports](references/) · [Figures in Spanish](figures/ES/)
 
-Main sources include:
+## Reproducing the analysis
 
-- **World Semiconductor Trade Statistics (WSTS)** — global and regional semiconductor sales.
-- **International Data Corporation (IDC)** — smartphone market data.
-- **Newzoo** — global gaming market revenues.
-- **Company annual reports and financial statements** — company revenue data.
-- **CompaniesMarketCap** — 2025 market capitalization.
-- **OECD, NBER, academic papers, and industry reports** — contextual and supporting literature.
-
-Raw datasets used by the R workflow are stored in [`data/raw/`](data/raw/). Supporting literature and industry reports are available in [`references/`](references/).
-
----
-
-## Methodology
-
-The workflow includes:
-
-1. Importing and cleaning raw Excel and CSV files.
-2. Standardizing units and variable formats.
-3. Aggregating WSTS regional data into:
-   - **East:** Japan + Asia Pacific
-   - **West:** Americas + Europe
-4. Constructing growth indices with fixed base years.
-5. Comparing semiconductor sales with smartphone and gaming market indicators.
-6. Calculating company revenue growth and relative revenue shares.
-7. Combining 2025 revenue and market-capitalization data.
-8. Generating the 12 analytical visualizations.
-9. Running validation checks for years, regional totals, index bases, revenue shares, and market-cap observations.
-
----
-
-## Reproducibility
-
-The complete R workflow is available at:
-
-[`R/semiconductor_part_A_analysis.R`](R/semiconductor_part_A_analysis.R)
-
-Run the script from the **repository root**.
-
-### Required R packages
+From the repository root, install any missing R packages once, then run the script.
 
 ```r
-install.packages(c(
-  "tidyverse",
-  "readxl",
-  "scales",
-  "patchwork",
-  "ggrepel"
-))
-```
-
-Then run:
-
-```r
+install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel"))
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-The script reads the raw files from:
+The script imports Excel and CSV files from `data/raw/`, standardizes units and formats, and writes the 12 English figures to `figures/EN/`. Running it again can overwrite those files. It checks year coverage, regional totals, index base values, company revenue shares and market capitalization observations.
 
-```text
-data/raw/
-```
+## Scope and limitations
 
-and regenerates the English figures in:
+This descriptive analysis cannot establish causality. WSTS classifies sales by shipment destination, so changes in regional shares alone cannot establish where production moved. The regional grouping also hides differences within Asia Pacific.
 
-```text
-figures/EN_reconstructed/
-```
+The five firms play different roles in the supply chain and may follow different reporting conventions. Their revenue shares describe this group alone. Market capitalization reflects investor expectations as well as current performance.
 
-The workflow also performs validation checks at the end of execution.
+## From regional trends to Semiconductors II
+
+The regional comparison leaves an open question. How did China’s position within Asia Pacific change as trade and technology tensions with the United States intensified? In [Semiconductors II](https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis), I reconstructed separate quarterly series for China and the rest of Asia Pacific and examined structural breaks, relative growth and cointegration. The quarterly tests found insufficient evidence to confirm a growth break in 2018.
 
 ---
 
-## Repository Structure
-
-```text
-semiconductor-ai-analysis/
-├── R/
-│   └── semiconductor_part_A_reconstructed.R
-│
-├── data/
-│   └── raw/
-│       ├── Historical_Billings_Report.xlsx
-│       ├── company_market_cap_2025.csv
-│       ├── data_raw_global_semiconductor_firms_revenue_2011_2025.xlsx
-│       ├── global_gaming_market_revenue_2012_2025.xlsx
-│       └── global_smartphone_shipments_2012_2025.xlsx
-│
-├── figures/
-│   ├── EN/
-│   └── ES/
-│
-├── references/
-│   ├── industry_reports/
-│   └── papers/
-│
-├── report/
-│   └── semiconductor_industry_2010_2025.pdf
-│
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
----
-
-## Figures
-
-The project contains the following 12 analytical figures:
-
-1. Global semiconductor sales, 2010–2025.
-2. Regional semiconductor sales: East vs. West.
-3. Regional semiconductor market share.
-4. Regional semiconductor sales growth index.
-5. Regional market-share comparison: 2010 vs. 2025.
-6. Semiconductor, smartphone, and gaming growth indices.
-7. Semiconductor sales vs. related technology markets.
-8. Revenue growth index for selected firms.
-9. Company revenues: 2011 vs. 2025.
-10. Revenue-share transformation among selected firms.
-11. Market capitalization of selected firms in 2025.
-12. Market capitalization vs. revenue in 2025.
-
----
-
-## Limitations
-
-This project has several important limitations:
-
-- The analysis is descriptive and does not establish causality.
-- The company analysis is based on five selected firms rather than the full industry.
-- Data originate from different sources and may use different reporting conventions.
-- The East/West aggregation is an analytical simplification designed for regional comparison.
-- Market capitalization reflects investor expectations and should not be interpreted as a direct measure of operating performance.
-
----
-
-## Future Extension
-
-A second part of the project is planned to extend the analysis toward **econometric and time-series methods**, with particular attention to trade tensions, technological restrictions, industrial policy, structural breaks, and other major shocks affecting the semiconductor industry.
-
----
-
-## Author
-
-**Santiago Castillo Marsicano**  
-Economist | Sociologist | Data Analytics
-
-GitHub: [SantiagoCMarsicano](https://github.com/SantiagoCMarsicano)
-
----
-
-## License
-
-This project is distributed under the terms specified in the [`LICENSE`](LICENSE) file.
+**[Santiago Castillo Marsicano](https://github.com/SantiagoCMarsicano)** · Economist and sociologist · Data analytics · [License](LICENSE)
