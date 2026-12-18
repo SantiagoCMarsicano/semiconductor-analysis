@@ -44,7 +44,7 @@ Worldwide semiconductor sales rose from about **USD 298 billion in 2010 to USD 7
 | Figures | Sources | Analysis |
 |---|---|---|
 | 1–5 | World Semiconductor Trade Statistics (WSTS) | Worldwide sales, regional sales and shares, indexed growth and changes between 2010 and 2025. |
-| 6–7 | WSTS, Gartner and Newzoo | Growth indices (2012 = 100) and scatterplots comparing semiconductor sales, smartphone shipments and video game revenue. |
+| 6–7 | WSTS, Gartner, IDC and Newzoo | Growth indices (2012 = 100) and scatterplots comparing semiconductor sales, smartphone shipments and video game revenue. |
 | 8–10 | Annual reports and financial statements | Company revenue indices (2011 = 100), revenue levels and shares of the group total in 2011 and 2025. |
 | 11–12 | CompaniesMarketCap and company financial statements | Market capitalization and its relationship to annual revenue in 2025. |
 
@@ -61,13 +61,25 @@ install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel", "rag
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-The script imports Excel and CSV files from `data/raw/`, standardizes units and formats, and writes all 12 figures in English to `figures/EN/` and in Spanish to `figures/ES/`. Both versions come from the same code; only the text and number formats change. Running it again overwrites those files. Figure 10 uses the Barlow Condensed font if it is installed. It checks year coverage, regional totals, index base values, company revenue shares and market capitalization observations.
+Two optional environment variables, set before `source()`, choose what to export:
+
+```r
+Sys.setenv(SEMICON_FIG_LANGUAGE = "es")   # "en", "es" or "both" (default)
+Sys.setenv(SEMICON_FIG_FORMAT = "both")   # "png" (default), "svg" or "both"
+source("R/semiconductor_part_A_analysis.R")
+```
+
+SVG export needs one more package: `install.packages("svglite")`. SVG files go to `figures/EN/svg/` and `figures/ES/svg/`. They keep text as text with a fixed width, so the layout holds in browsers that lack the font. The figure 10 SVG loads Barlow Condensed from Google Fonts when the SVG is inlined in a page; as an `<img>`, it falls back to Arial Narrow or another sans-serif. To reset the variables, run `Sys.unsetenv(c("SEMICON_FIG_LANGUAGE", "SEMICON_FIG_FORMAT"))`.
+
+The script imports Excel and CSV files from `data/raw/`, standardizes units and formats, and writes all 12 figures in English to `figures/EN/` and in Spanish to `figures/ES/`. Both versions come from the same code; only the text and number formats change. Running it again overwrites those files. Figure 10 uses the Barlow Condensed font if it is installed. Before exporting anything, it checks that each series has one complete row per year with no missing values (including after the joins), that all five firms appear in every year from 2011 to 2025, regional totals, index base values, company revenue shares and market capitalization observations.
 
 ## Scope and limitations
 
 This descriptive analysis cannot establish causality. WSTS classifies sales by shipment destination, so changes in regional shares alone cannot establish where production moved. The regional grouping also hides differences within Asia Pacific.
 
 The five firms play different roles in the supply chain and may follow different reporting conventions. Their revenue shares describe this group alone. Market capitalization reflects investor expectations as well as current performance.
+
+The smartphone series combines Gartner sales to end users (2010–2021) with shipment figures (Gartner estimates for 2022–2023, IDC for 2025). The 2024 value could not be matched to a published source. The `source`, `measure` and `reference` columns of the data file record this year by year.
 
 ## From regional trends to Semiconductors II
 

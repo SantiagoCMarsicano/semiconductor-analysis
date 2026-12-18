@@ -13,17 +13,26 @@
 #   figures/EN/figure_XX_<name>_EN.png
 #   figures/ES/figure_XX_<name>_ES.png
 #
-# To export a single language, set the environment variable before running:
+# Optional SVG copies for the web (same figures, vector format):
+#   figures/EN/svg/figure_XX_<name>_EN.svg
+#   figures/ES/svg/figure_XX_<name>_ES.svg
+#
+# Two environment variables control the export. Set them before running:
 #   Sys.setenv(SEMICON_FIG_LANGUAGE = "es")   # "en", "es" or "both" (default)
+#   Sys.setenv(SEMICON_FIG_FORMAT = "both")   # "png" (default), "svg" or "both"
 #
 # Figure 10 uses the Barlow Condensed font when it is installed
 # (https://fonts.google.com/specimen/Barlow+Condensed). Otherwise it falls back
 # to the default sans-serif font; the data and layout are the same.
+# SVG files keep text as text. Each text element has a fixed length, so a
+# browser without the font keeps the layout, and the figure 10 SVG asks the
+# browser to load Barlow Condensed from Google Fonts when it can.
 
 # Install once if needed:
 # install.packages(c(
 #   "tidyverse", "readxl", "scales", "patchwork", "ggrepel", "ragg", "systemfonts"
 # ))
+# For SVG export also: install.packages("svglite")
 
 library(tidyverse)
 library(readxl)
@@ -84,8 +93,10 @@ texts <- list(
     f6_subtitle = "Indexed growth comparison (2012 = 100)",
     f6_y = "Index (2012 = 100)",
     f6_source = paste(
-      "Sources: WSTS, Newzoo, Gartner.",
-      "Gaming and semiconductor series use revenue; smartphone series uses shipments."
+      "Sources: WSTS, Newzoo, Gartner and IDC. Gaming and semiconductor series use revenue.",
+      "Smartphones: Gartner sales to end users (2012–2021), Gartner shipment estimates (2022–2023),",
+      "unverified source (2024) and IDC shipments (2025); see data/raw.",
+      sep = "\n"
     ),
 
     f7_title = "Relationship Between Semiconductor Sales and Selected End Markets",
@@ -95,7 +106,7 @@ texts <- list(
     f7b_x = "Gaming Market Index",
     f7_y = "Semiconductor Sales Index",
     f7_caption = c(
-      "Sources: WSTS, Newzoo and Gartner.",
+      "Sources: WSTS, Newzoo, Gartner and IDC. The smartphone series combines sales to end users (2012–2021) and shipments (2022–2025); see data/raw.",
       "Note: Point shading indicates time, from 2012 (lighter) to 2025 (darker).",
       "Scatterplots are intended for exploratory analysis and should not be interpreted as evidence of causality."
     ),
@@ -173,8 +184,10 @@ texts <- list(
     f6_subtitle = "Comparación del crecimiento indexado (2012 = 100)",
     f6_y = "Índice (2012 = 100)",
     f6_source = paste(
-      "Fuentes: WSTS, Newzoo, Gartner.",
-      "Las series de videojuegos y semiconductores son ingresos; la de smartphones, envíos."
+      "Fuentes: WSTS, Newzoo, Gartner e IDC. Las series de videojuegos y semiconductores son ingresos.",
+      "Smartphones: ventas a usuarios finales de Gartner (2012–2021), estimaciones de envíos de Gartner (2022–2023),",
+      "fuente no verificada (2024) y envíos de IDC (2025); ver data/raw.",
+      sep = "\n"
     ),
 
     f7_title = "Relación entre las ventas de semiconductores y mercados finales seleccionados",
@@ -184,7 +197,7 @@ texts <- list(
     f7b_x = "Índice del mercado de videojuegos",
     f7_y = "Índice de ventas de semiconductores",
     f7_caption = c(
-      "Fuentes: WSTS, Newzoo y Gartner.",
+      "Fuentes: WSTS, Newzoo, Gartner e IDC. La serie de smartphones combina ventas a usuarios finales (2012–2021) y envíos (2022–2025); ver data/raw.",
       "Nota: La intensidad del color indica el tiempo, de 2012 (más claro) a 2025 (más oscuro).",
       "Los diagramas de dispersión son exploratorios y no deben interpretarse como evidencia de causalidad."
     ),
@@ -230,17 +243,54 @@ stopifnot(setequal(names(texts$en), names(texts$es)))
 # never stops the export.
 has_ragg <- requireNamespace("ragg", quietly = TRUE)
 
-save_plot <- function(plot_object, filename, figure_dir) {
+fig_format <- Sys.getenv("SEMICON_FIG_FORMAT", "png")
+stopifnot(fig_format %in% c("png", "svg", "both"))
+if (fig_format != "png" && !requireNamespace("svglite", quietly = TRUE)) {
+  stop("SVG export needs the svglite package: install.packages(\"svglite\")")
+}
+
+save_plot <- function(plot_object, filename, figure_dir, web_fonts = NULL) {
   if (interactive()) try(print(plot_object), silent = TRUE)
-  ggsave(
-    filename = file.path(figure_dir, filename),
-    plot = plot_object,
-    width = 10.24,
-    height = 6.8267,
-    dpi = 150,
-    bg = "white",
-    device = if (has_ragg) ragg::agg_png else "png"
-  )
+  if (fig_format %in% c("png", "both")) {
+    ggsave(
+      filename = file.path(figure_dir, filename),
+      plot = plot_object,
+      width = 10.24,
+      height = 6.8267,
+      dpi = 150,
+      bg = "white",
+      device = if (has_ragg) ragg::agg_png else "png"
+    )
+  }
+  if (fig_format %in% c("svg", "both")) {
+    svg_dir <- file.path(figure_dir, "svg")
+    dir.create(svg_dir, recursive = TRUE, showWarnings = FALSE)
+    ggsave(
+      filename = file.path(svg_dir, sub("\\.png$", ".svg", filename)),
+      plot = plot_object,
+      width = 10.24,
+      height = 6.8267,
+      bg = "white",
+      device = svglite::svglite,
+      web_fonts = web_fonts
+    )
+    # svglite names only the font found on this computer. Add fallbacks so
+    # browsers without it use a similar sans-serif instead of a serif default.
+    svg_file <- file.path(svg_dir, sub("\\.png$", ".svg", filename))
+    svg_text <- readLines(svg_file, encoding = "UTF-8", warn = FALSE)
+    svg_text <- gsub(
+      'font-family: "Barlow Condensed"',
+      'font-family: "Barlow Condensed", "Arial Narrow"',
+      svg_text,
+      fixed = TRUE
+    )
+    svg_text <- gsub(
+      "(font-family: [^;']+)",
+      "\\1, Arial, Helvetica, sans-serif",
+      svg_text
+    )
+    writeLines(svg_text, svg_file, useBytes = TRUE)
+  }
 }
 
 theme_semiconductor <- function() {
@@ -491,10 +541,42 @@ company_2025 <- company_revenue %>%
 # 4. VALIDATION (runs before any figure is exported)
 # ---------------------------------------------------------------------------
 
-# WSTS should contain 16 annual observations from 2010 through 2025.
-stopifnot(nrow(global_sales) == 16)
-stopifnot(min(global_sales$year) == 2010)
-stopifnot(max(global_sales$year) == 2025)
+# Each yearly series must cover its full period once, with no missing values.
+check_years <- function(df, years, cols, label) {
+  ok <- nrow(df) == length(years) &&
+    setequal(df$year, years) &&
+    !anyDuplicated(df$year) &&
+    !anyNA(df[cols])
+  if (!ok) stop("Validation failed: ", label, " must have one complete row per year ",
+                min(years), "-", max(years), call. = FALSE)
+}
+
+check_years(global_sales, 2010:2025, "semiconductor_sales", "WSTS worldwide sales")
+check_years(gaming, 2012:2025, "gaming", "gaming revenue")
+check_years(filter(smartphones, year >= 2012), 2012:2025, "smartphones", "smartphone shipments")
+# inner_join() drops unmatched years silently, so check the joined table too.
+check_years(technology_markets, 2012:2025,
+            c("semiconductors", "gaming", "smartphones"), "joined technology markets")
+
+# Two regional blocs per year, 2010-2025.
+stopifnot(
+  nrow(regional_sales) == 32,
+  setequal(regional_sales$macro_region, c("East", "West")),
+  !anyNA(regional_sales$sales),
+  !anyDuplicated(regional_sales[c("year", "macro_region")])
+)
+
+# Company revenue: the five expected firms, every year 2011-2025, once each.
+expected_companies <- c("NVIDIA", "AMD", "Intel", "TSMC", "ASML")
+stopifnot(
+  setequal(company_revenue$company, expected_companies),
+  nrow(company_revenue) == length(expected_companies) * length(2011:2025),
+  nrow(dplyr::distinct(company_revenue, company, year)) == nrow(company_revenue),
+  all(table(company_revenue$company, company_revenue$year) == 1),
+  setequal(company_revenue$year, 2011:2025),
+  !anyNA(company_revenue$revenue),
+  all(company_revenue$revenue > 0)
+)
 
 # East + West must reproduce Worldwide sales, allowing for tiny rounding differences.
 regional_validation <- regional_sales %>%
@@ -934,7 +1016,14 @@ build_figures <- function(lang = c("en", "es")) {
       plot.margin = margin(18, 30, 14, 30)
     )
 
-  save_plot(p10, fig_name("figure_10_company_revenue_share"), figure_dir)
+  save_plot(
+    p10,
+    fig_name("figure_10_company_revenue_share"),
+    figure_dir,
+    web_fonts = if (fig10_font != "") list(
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
+    )
+  )
 
   # Figure 11 ----------------------------------------------------------------
   p11 <- market_cap_2025 %>%

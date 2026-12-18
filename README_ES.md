@@ -44,7 +44,7 @@ Las ventas mundiales de semiconductores pasaron de **USD 298 mil millones en 201
 | Figuras | Fuentes | Análisis |
 |---|---|---|
 | 1–5 | World Semiconductor Trade Statistics (WSTS) | Ventas mundiales y regionales, participaciones, índices de crecimiento y cambios entre 2010 y 2025. |
-| 6–7 | WSTS, Gartner y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
+| 6–7 | WSTS, Gartner, IDC y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
 | 8–10 | Informes anuales y estados financieros | Índices de ingresos empresariales (2011 = 100), ingresos y participación en el total del grupo en 2011 y 2025. |
 | 11–12 | CompaniesMarketCap y estados financieros | Capitalización bursátil y su relación con los ingresos anuales en 2025. |
 
@@ -61,13 +61,25 @@ install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel", "rag
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/` y en español en `figures/ES/`. Las dos versiones salen del mismo código; solo cambian los textos y el formato de los números. Al ejecutarlo de nuevo sobrescribe esos archivos. La figura 10 usa la fuente Barlow Condensed si está instalada. Los controles verifican la cobertura temporal, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
+Dos variables de entorno opcionales, definidas antes de `source()`, eligen qué exportar:
+
+```r
+Sys.setenv(SEMICON_FIG_LANGUAGE = "es")   # "en", "es" o "both" (predeterminado)
+Sys.setenv(SEMICON_FIG_FORMAT = "both")   # "png" (predeterminado), "svg" o "both"
+source("R/semiconductor_part_A_analysis.R")
+```
+
+Para exportar SVG hace falta un paquete más: `install.packages("svglite")`. Los SVG se guardan en `figures/EN/svg/` y `figures/ES/svg/`. Mantienen el texto como texto con un ancho fijo, así que el diseño se conserva en navegadores que no tienen la fuente. El SVG de la figura 10 carga Barlow Condensed desde Google Fonts cuando se inserta dentro de la página; como `<img>`, usa Arial Narrow u otra sans serif. Para volver a los valores predeterminados, ejecutá `Sys.unsetenv(c("SEMICON_FIG_LANGUAGE", "SEMICON_FIG_FORMAT"))`.
+
+El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/` y en español en `figures/ES/`. Las dos versiones salen del mismo código; solo cambian los textos y el formato de los números. Al ejecutarlo de nuevo sobrescribe esos archivos. La figura 10 usa la fuente Barlow Condensed si está instalada. Antes de exportar, los controles verifican que cada serie tenga una fila completa por año y sin valores faltantes (también después de unir las tablas), que las cinco empresas aparezcan en todos los años de 2011 a 2025, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
 
 ## Alcance y limitaciones
 
 El análisis es descriptivo y no permite establecer causalidad. WSTS clasifica las ventas por destino de envío, por lo que los cambios de participación regional por sí solos no permiten identificar traslados de producción. La agrupación también oculta diferencias dentro de Asia Pacífico.
 
 Las cinco empresas cumplen funciones distintas en la cadena de valor y pueden aplicar criterios contables diferentes. Las participaciones en los ingresos describen únicamente al grupo seleccionado. La capitalización bursátil refleja tanto las expectativas de los inversores como el desempeño actual.
+
+La serie de smartphones combina ventas a usuarios finales de Gartner (2010–2021) con datos de envíos (estimaciones de Gartner para 2022–2023 e IDC para 2025). El dato de 2024 no pudo verificarse contra una publicación original. Las columnas `source`, `measure` y `reference` del archivo de datos lo registran año por año.
 
 ## De las tendencias regionales a Semiconductores II
 
