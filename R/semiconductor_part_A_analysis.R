@@ -54,6 +54,7 @@ texts <- list(
     ),
     source_wsts = "Source: World Semiconductor Trade Statistics (WSTS).",
     source_companies = "Sources: Company annual reports and financial statements.",
+    nvidia_note = "NVIDIA reports fiscal years ending in late January; each fiscal year is assigned to the calendar year it mostly covers (2025 = fiscal 2026).",
     regions = c(East = "East", West = "West"),
     markets = c(
       gaming = "Gaming",
@@ -83,7 +84,7 @@ texts <- list(
     f6_subtitle = "Indexed growth comparison (2012 = 100)",
     f6_y = "Index (2012 = 100)",
     f6_source = paste(
-      "Sources: WSTS, Newzoo, Gartner/IDC.",
+      "Sources: WSTS, Newzoo, Gartner.",
       "Gaming and semiconductor series use revenue; smartphone series uses shipments."
     ),
 
@@ -112,7 +113,8 @@ texts <- list(
     f10_y = "Share of revenue (%)",
     f10_caption = c(
       "Note: Figures in parentheses show changes in percentage points, calculated before rounding.",
-      "Sources: Annual reports and financial statements of the five companies."
+      "Sources: Annual reports and financial statements of the five companies.",
+      "NVIDIA reports fiscal years ending in late January; each fiscal year is assigned to the calendar year it mostly covers (2025 = fiscal 2026)."
     ),
 
     f11_title = "Market Capitalization of Leading Semiconductor Firms",
@@ -141,6 +143,7 @@ texts <- list(
     ),
     source_wsts = "Fuente: World Semiconductor Trade Statistics (WSTS).",
     source_companies = "Fuentes: Informes anuales y estados financieros de las empresas.",
+    nvidia_note = "El ejercicio fiscal de NVIDIA cierra a fines de enero; cada ejercicio se asigna al año calendario que cubre casi por completo (2025 = ejercicio 2026).",
     regions = c(East = "Este", West = "Oeste"),
     markets = c(
       gaming = "Videojuegos",
@@ -170,7 +173,7 @@ texts <- list(
     f6_subtitle = "Comparación del crecimiento indexado (2012 = 100)",
     f6_y = "Índice (2012 = 100)",
     f6_source = paste(
-      "Fuentes: WSTS, Newzoo, Gartner/IDC.",
+      "Fuentes: WSTS, Newzoo, Gartner.",
       "Las series de videojuegos y semiconductores son ingresos; la de smartphones, envíos."
     ),
 
@@ -199,7 +202,8 @@ texts <- list(
     f10_y = "Participación en los ingresos (%)",
     f10_caption = c(
       "Nota: Los paréntesis indican la variación en puntos porcentuales, calculada antes del redondeo.",
-      "Fuentes: Informes anuales y estados financieros de las cinco empresas."
+      "Fuentes: Informes anuales y estados financieros de las cinco empresas.",
+      "El ejercicio fiscal de NVIDIA cierra a fines de enero; cada ejercicio se asigna al año calendario que cubre casi por completo (2025 = ejercicio 2026)."
     ),
 
     f11_title = "Capitalización bursátil de las principales empresas de semiconductores",
@@ -789,7 +793,7 @@ build_figures <- function(lang = c("en", "es")) {
       subtitle = tx$f8_subtitle,
       x = tx$year,
       y = tx$f8_y,
-      caption = with_events(tx$source_companies)
+      caption = with_events(paste0(tx$source_companies, "\n", tx$nvidia_note))
     ) +
     theme_semiconductor()
 
@@ -819,7 +823,7 @@ build_figures <- function(lang = c("en", "es")) {
       subtitle = tx$f9_subtitle,
       x = NULL,
       y = tx$usd_billions,
-      caption = tx$source_companies
+      caption = paste0(tx$source_companies, "\n", tx$nvidia_note)
     ) +
     theme_semiconductor()
 
@@ -973,7 +977,7 @@ build_figures <- function(lang = c("en", "es")) {
       subtitle = tx$f12_subtitle,
       x = tx$f12_x,
       y = tx$f12_y,
-      caption = tx$f12_source
+      caption = paste0(tx$f12_source, "\n", tx$nvidia_note)
     ) +
     theme_semiconductor() +
     theme(legend.position = "none")

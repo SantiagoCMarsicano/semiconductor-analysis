@@ -44,11 +44,11 @@ Worldwide semiconductor sales rose from about **USD 298 billion in 2010 to USD 7
 | Figures | Sources | Analysis |
 |---|---|---|
 | 1–5 | World Semiconductor Trade Statistics (WSTS) | Worldwide sales, regional sales and shares, indexed growth and changes between 2010 and 2025. |
-| 6–7 | WSTS, IDC and Newzoo | Growth indices (2012 = 100) and scatterplots comparing semiconductor sales, smartphone shipments and video game revenue. |
+| 6–7 | WSTS, Gartner and Newzoo | Growth indices (2012 = 100) and scatterplots comparing semiconductor sales, smartphone shipments and video game revenue. |
 | 8–10 | Annual reports and financial statements | Company revenue indices (2011 = 100), revenue levels and shares of the group total in 2011 and 2025. |
 | 11–12 | CompaniesMarketCap and company financial statements | Market capitalization and its relationship to annual revenue in 2025. |
 
-I grouped WSTS shipment destinations into **East** (Japan and Asia Pacific) and **West** (the Americas and Europe). I used fixed-base indices to compare growth across series measured in different units. Each company’s revenue share uses the combined revenue of the five firms as its denominator.
+I grouped WSTS shipment destinations into **East** (Japan and Asia Pacific) and **West** (the Americas and Europe). I used fixed-base indices to compare growth across series measured in different units. Each company’s revenue share uses the combined revenue of the five firms as its denominator. NVIDIA’s fiscal year ends in late January, so each fiscal year is assigned to the calendar year it mostly covers (2025 = fiscal 2026); the other four firms report by calendar year.
 
 [Raw data](data/raw/) · [Academic papers and industry reports](references/) · [Figures in Spanish](figures/ES/)
 

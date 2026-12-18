@@ -44,11 +44,11 @@ Las ventas mundiales de semiconductores pasaron de **USD 298 mil millones en 201
 | Figuras | Fuentes | Análisis |
 |---|---|---|
 | 1–5 | World Semiconductor Trade Statistics (WSTS) | Ventas mundiales y regionales, participaciones, índices de crecimiento y cambios entre 2010 y 2025. |
-| 6–7 | WSTS, IDC y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
+| 6–7 | WSTS, Gartner y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
 | 8–10 | Informes anuales y estados financieros | Índices de ingresos empresariales (2011 = 100), ingresos y participación en el total del grupo en 2011 y 2025. |
 | 11–12 | CompaniesMarketCap y estados financieros | Capitalización bursátil y su relación con los ingresos anuales en 2025. |
 
-Agrupé los destinos de envío de WSTS en **Oriente** (Japón y Asia Pacífico) y **Occidente** (Américas y Europa). Usé índices de base fija para comparar el crecimiento de series expresadas en distintas unidades. Para calcular la participación de cada empresa dividí sus ingresos por la suma de los ingresos de las cinco firmas.
+Agrupé los destinos de envío de WSTS en **Este** (Japón y Asia Pacífico) y **Oeste** (Américas y Europa). Usé índices de base fija para comparar el crecimiento de series expresadas en distintas unidades. Para calcular la participación de cada empresa dividí sus ingresos por la suma de los ingresos de las cinco firmas. El ejercicio fiscal de NVIDIA cierra a fines de enero, así que asigné cada ejercicio al año calendario que cubre casi por completo (2025 = ejercicio 2026); las otras cuatro empresas informan por año calendario.
 
 [Datos originales](data/raw/) · [Artículos académicos e informes sectoriales](references/) · [Figuras en inglés](figures/EN/)
 
