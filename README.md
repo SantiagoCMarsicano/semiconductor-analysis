@@ -4,7 +4,7 @@
 
 Worldwide semiconductor sales rose from about **USD 298 billion in 2010 to USD 796 billion in 2025**. How did that growth vary across regions and companies? In this exploratory study, I use **R** to compare shipment destinations, related technology markets and five firms at different stages of the semiconductor value chain.
 
-[Full report in Spanish (PDF)](report/semiconductor_industry_2010_2025.pdf) · [R script](R/semiconductor_part_A_analysis.R) · [All 12 figures in English](figures/EN/)
+[Full report (PDF)](report/semiconductor_industry_2010_2025.pdf) · [Spanish version](report/semiconductor_industry_2010_2025_ES.pdf) · [R script](R/semiconductor_part_A_analysis.R) · [All 12 figures in English](figures/EN/)
 
 ## Key findings
 

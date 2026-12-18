@@ -4,7 +4,7 @@
 
 Las ventas mundiales de semiconductores pasaron de **USD 298 mil millones en 2010 a USD 796 mil millones en 2025**, aproximadamente. ¿Cómo se distribuyó ese crecimiento entre regiones y empresas? En este estudio exploratorio uso **R** para comparar los destinos de los envíos, la evolución de mercados tecnológicos relacionados y el desempeño de cinco empresas en distintas etapas de la cadena de valor.
 
-[Informe completo en español (PDF)](report/semiconductor_industry_2010_2025.pdf) · [Script en R](R/semiconductor_part_A_analysis.R) · [Las 12 figuras en español](figures/ES/)
+[Informe completo en español (PDF)](report/semiconductor_industry_2010_2025_ES.pdf) · [Versión en inglés](report/semiconductor_industry_2010_2025.pdf) · [Script en R](R/semiconductor_part_A_analysis.R) · [Las 12 figuras en español](figures/ES/)
 
 ## Hallazgos principales
 
