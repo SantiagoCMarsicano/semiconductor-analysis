@@ -57,11 +57,11 @@ Agrupé los destinos de envío de WSTS en **Oriente** (Japón y Asia Pacífico) 
 Desde la raíz del repositorio, instalá una vez los paquetes de R que te falten y ejecutá el script.
 
 ```r
-install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel"))
+install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel", "ragg", "systemfonts"))
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/`. Al ejecutarlo de nuevo puede sobrescribir esos archivos. Los controles verifican la cobertura temporal, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
+El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/` y en español en `figures/ES/`. Las dos versiones salen del mismo código; solo cambian los textos y el formato de los números. Al ejecutarlo de nuevo sobrescribe esos archivos. La figura 10 usa la fuente Barlow Condensed si está instalada. Los controles verifican la cobertura temporal, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
 
 ## Alcance y limitaciones
 

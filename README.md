@@ -57,11 +57,11 @@ I grouped WSTS shipment destinations into **East** (Japan and Asia Pacific) and 
 From the repository root, install any missing R packages once, then run the script.
 
 ```r
-install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel"))
+install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel", "ragg", "systemfonts"))
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-The script imports Excel and CSV files from `data/raw/`, standardizes units and formats, and writes the 12 English figures to `figures/EN/`. Running it again can overwrite those files. It checks year coverage, regional totals, index base values, company revenue shares and market capitalization observations.
+The script imports Excel and CSV files from `data/raw/`, standardizes units and formats, and writes all 12 figures in English to `figures/EN/` and in Spanish to `figures/ES/`. Both versions come from the same code; only the text and number formats change. Running it again overwrites those files. Figure 10 uses the Barlow Condensed font if it is installed. It checks year coverage, regional totals, index base values, company revenue shares and market capitalization observations.
 
 ## Scope and limitations
 
