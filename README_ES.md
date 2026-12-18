@@ -4,7 +4,7 @@
 
 Las ventas mundiales de semiconductores pasaron de **USD 298 mil millones en 2010 a USD 796 mil millones en 2025**, aproximadamente. ¿Cómo se distribuyó ese crecimiento entre regiones y empresas? En este estudio exploratorio uso **R** para comparar los destinos de los envíos, la evolución de mercados tecnológicos relacionados y el desempeño de cinco empresas en distintas etapas de la cadena de valor.
 
-[Informe completo en español (PDF)](report/semiconductor_industry_2010_2025.pdf) · [Script en R](R/semiconductor_part_A_analysis.R) · [Las 12 figuras en español](figures/ES/)
+[Informe completo en español (PDF)](report/semiconductor_industry_2010_2025_ES.pdf) · [Versión en inglés](report/semiconductor_industry_2010_2025.pdf) · [Script en R](R/semiconductor_part_A_analysis.R) · [Las 12 figuras en español](figures/ES/)
 
 ## Hallazgos principales
 
@@ -44,11 +44,11 @@ Las ventas mundiales de semiconductores pasaron de **USD 298 mil millones en 201
 | Figuras | Fuentes | Análisis |
 |---|---|---|
 | 1–5 | World Semiconductor Trade Statistics (WSTS) | Ventas mundiales y regionales, participaciones, índices de crecimiento y cambios entre 2010 y 2025. |
-| 6–7 | WSTS, IDC y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
+| 6–7 | WSTS, Gartner, IDC y Newzoo | Índices de crecimiento (2012 = 100) y gráficos de dispersión para comparar ventas de semiconductores, envíos de teléfonos inteligentes e ingresos por videojuegos. |
 | 8–10 | Informes anuales y estados financieros | Índices de ingresos empresariales (2011 = 100), ingresos y participación en el total del grupo en 2011 y 2025. |
 | 11–12 | CompaniesMarketCap y estados financieros | Capitalización bursátil y su relación con los ingresos anuales en 2025. |
 
-Agrupé los destinos de envío de WSTS en **Oriente** (Japón y Asia Pacífico) y **Occidente** (Américas y Europa). Usé índices de base fija para comparar el crecimiento de series expresadas en distintas unidades. Para calcular la participación de cada empresa dividí sus ingresos por la suma de los ingresos de las cinco firmas.
+Agrupé los destinos de envío de WSTS en **Este** (Japón y Asia Pacífico) y **Oeste** (Américas y Europa). Usé índices de base fija para comparar el crecimiento de series expresadas en distintas unidades. Para calcular la participación de cada empresa dividí sus ingresos por la suma de los ingresos de las cinco firmas. El ejercicio fiscal de NVIDIA cierra a fines de enero, así que asigné cada ejercicio al año calendario que cubre casi por completo (2025 = ejercicio 2026); las otras cuatro empresas informan por año calendario.
 
 [Datos originales](data/raw/) · [Artículos académicos e informes sectoriales](references/) · [Figuras en inglés](figures/EN/)
 
@@ -57,17 +57,29 @@ Agrupé los destinos de envío de WSTS en **Oriente** (Japón y Asia Pacífico) 
 Desde la raíz del repositorio, instalá una vez los paquetes de R que te falten y ejecutá el script.
 
 ```r
-install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel"))
+install.packages(c("tidyverse", "readxl", "scales", "patchwork", "ggrepel", "ragg", "systemfonts"))
 source("R/semiconductor_part_A_analysis.R")
 ```
 
-El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/`. Al ejecutarlo de nuevo puede sobrescribir esos archivos. Los controles verifican la cobertura temporal, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
+Dos variables de entorno opcionales, definidas antes de `source()`, eligen qué exportar:
+
+```r
+Sys.setenv(SEMICON_FIG_LANGUAGE = "es")   # "en", "es" o "both" (predeterminado)
+Sys.setenv(SEMICON_FIG_FORMAT = "both")   # "png" (predeterminado), "svg" o "both"
+source("R/semiconductor_part_A_analysis.R")
+```
+
+Para exportar SVG hace falta un paquete más: `install.packages("svglite")`. Los SVG se guardan en `figures/EN/svg/` y `figures/ES/svg/`. Mantienen el texto como texto con un ancho fijo, así que el diseño se conserva en navegadores que no tienen la fuente. El SVG de la figura 10 carga Barlow Condensed desde Google Fonts cuando se inserta dentro de la página; como `<img>`, usa Arial Narrow u otra sans serif. Para volver a los valores predeterminados, ejecutá `Sys.unsetenv(c("SEMICON_FIG_LANGUAGE", "SEMICON_FIG_FORMAT"))`.
+
+El script importa archivos Excel y CSV desde `data/raw/`, homogeneiza unidades y formatos y guarda las 12 figuras en inglés en `figures/EN/` y en español en `figures/ES/`. Las dos versiones salen del mismo código; solo cambian los textos y el formato de los números. Al ejecutarlo de nuevo sobrescribe esos archivos. La figura 10 usa la fuente Barlow Condensed si está instalada. Antes de exportar, los controles verifican que cada serie tenga una fila completa por año y sin valores faltantes (también después de unir las tablas), que las cinco empresas aparezcan en todos los años de 2011 a 2025, las sumas regionales, las bases de los índices, las participaciones en los ingresos y los datos de capitalización bursátil.
 
 ## Alcance y limitaciones
 
 El análisis es descriptivo y no permite establecer causalidad. WSTS clasifica las ventas por destino de envío, por lo que los cambios de participación regional por sí solos no permiten identificar traslados de producción. La agrupación también oculta diferencias dentro de Asia Pacífico.
 
 Las cinco empresas cumplen funciones distintas en la cadena de valor y pueden aplicar criterios contables diferentes. Las participaciones en los ingresos describen únicamente al grupo seleccionado. La capitalización bursátil refleja tanto las expectativas de los inversores como el desempeño actual.
+
+La serie de smartphones combina ventas a usuarios finales de Gartner (2010–2021) con datos de envíos (estimaciones de Gartner para 2022–2023 e IDC para 2025). El dato de 2024 no pudo verificarse contra una publicación original. Las columnas `source`, `measure` y `reference` del archivo de datos lo registran año por año.
 
 ## De las tendencias regionales a Semiconductores II
 

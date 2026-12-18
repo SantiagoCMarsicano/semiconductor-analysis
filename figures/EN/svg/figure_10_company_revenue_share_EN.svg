@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='737.28pt' height='491.52pt' viewBox='0 0 737.28 491.52'>
+<defs>
+  <style type='text/css'><![CDATA[
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap");
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MzcuMjh8MC4wMHw0OTEuNTI='>
+    <rect x='0.00' y='0.00' width='737.28' height='491.52' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MzcuMjh8MC4wMHw0OTEuNTI=)'>
+</g>
+<defs>
+  <clipPath id='cpODQuNDZ8NzA3LjM5fDgyLjkwfDM4Mi4wNQ=='>
+    <rect x='84.46' y='82.90' width='622.93' height='299.15' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODQuNDZ8NzA3LjM5fDgyLjkwfDM4Mi4wNQ==)'>
+<polyline points='84.46,382.05 707.39,382.05 ' style='stroke-width: 0.85; stroke: #D1D7DC; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<polyline points='84.46,308.72 707.39,308.72 ' style='stroke-width: 0.85; stroke: #D1D7DC; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<polyline points='84.46,235.40 707.39,235.40 ' style='stroke-width: 0.85; stroke: #D1D7DC; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<polyline points='84.46,162.08 707.39,162.08 ' style='stroke-width: 0.85; stroke: #D1D7DC; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<polyline points='84.46,88.76 707.39,88.76 ' style='stroke-width: 0.85; stroke: #D1D7DC; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<line x1='195.78' y1='365.19' x2='179.20' y2='373.01' style='stroke-width: 0.75; stroke: #087638; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='195.78' y1='354.36' x2='179.20' y2='356.14' style='stroke-width: 0.75; stroke: #BD142F; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='195.78' y1='154.45' x2='179.20' y2='154.45' style='stroke-width: 0.75; stroke: #1549B2; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='195.78' y1='320.75' x2='179.20' y2='320.75' style='stroke-width: 0.75; stroke: #6924AA; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='195.78' y1='348.87' x2='179.20' y2='339.28' style='stroke-width: 0.75; stroke: #BA5000; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='527.38' y1='210.94' x2='543.96' y2='210.94' style='stroke-width: 0.75; stroke: #087638; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='527.38' y1='354.60' x2='543.96' y2='366.04' style='stroke-width: 0.75; stroke: #BD142F; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='527.38' y1='340.17' x2='543.96' y2='332.31' style='stroke-width: 0.75; stroke: #1549B2; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='527.38' y1='285.16' x2='543.96' y2='285.16' style='stroke-width: 0.75; stroke: #6924AA; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<line x1='527.38' y1='352.76' x2='543.96' y2='349.17' style='stroke-width: 0.75; stroke: #BA5000; stroke-opacity: 0.80; stroke-linecap: butt;' />
+<polyline points='195.78,354.36 527.38,354.60 ' style='stroke-width: 2.56; stroke: #BD142F; stroke-linecap: butt;' />
+<polyline points='195.78,348.87 527.38,352.76 ' style='stroke-width: 2.56; stroke: #BA5000; stroke-linecap: butt;' />
+<polyline points='195.78,154.45 527.38,340.17 ' style='stroke-width: 2.56; stroke: #1549B2; stroke-linecap: butt;' />
+<polyline points='195.78,365.19 527.38,210.94 ' style='stroke-width: 2.56; stroke: #087638; stroke-linecap: butt;' />
+<polyline points='195.78,320.75 527.38,285.16 ' style='stroke-width: 2.56; stroke: #6924AA; stroke-linecap: butt;' />
+<circle cx='195.78' cy='365.19' r='4.20' style='stroke-width: 0.71; stroke: #087638; fill: #087638;' />
+<circle cx='195.78' cy='354.36' r='2.06' style='stroke-width: 0.71; stroke: #BD142F; fill: #BD142F;' />
+<circle cx='195.78' cy='154.45' r='4.20' style='stroke-width: 0.71; stroke: #1549B2; fill: #1549B2;' />
+<circle cx='195.78' cy='320.75' r='4.20' style='stroke-width: 0.71; stroke: #6924AA; fill: #6924AA;' />
+<circle cx='195.78' cy='348.87' r='2.06' style='stroke-width: 0.71; stroke: #BA5000; fill: #BA5000;' />
+<circle cx='527.38' cy='210.94' r='4.20' style='stroke-width: 0.71; stroke: #087638; fill: #087638;' />
+<circle cx='527.38' cy='354.60' r='2.06' style='stroke-width: 0.71; stroke: #BD142F; fill: #BD142F;' />
+<circle cx='527.38' cy='340.17' r='4.20' style='stroke-width: 0.71; stroke: #1549B2; fill: #1549B2;' />
+<circle cx='527.38' cy='285.16' r='4.20' style='stroke-width: 0.71; stroke: #6924AA; fill: #6924AA;' />
+<circle cx='527.38' cy='352.76' r='2.06' style='stroke-width: 0.71; stroke: #BA5000; fill: #BA5000;' />
+<text x='176.83' y='377.89' text-anchor='end' style='font-size: 13.94px; font-weight: bold;fill: #087638; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='65.97px' lengthAdjust='spacingAndGlyphs'>NVIDIA  4.6%</text>
+<text x='176.83' y='361.02' text-anchor='end' style='font-size: 13.94px; font-weight: bold;fill: #BD142F; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='52.16px' lengthAdjust='spacingAndGlyphs'>AMD  7.6%</text>
+<text x='176.83' y='159.33' text-anchor='end' style='font-size: 13.94px; font-weight: bold;fill: #1549B2; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='58.04px' lengthAdjust='spacingAndGlyphs'>Intel  62.1%</text>
+<text x='176.83' y='325.63' text-anchor='end' style='font-size: 13.94px; font-weight: bold;fill: #6924AA; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='61.94px' lengthAdjust='spacingAndGlyphs'>TSMC  16.7%</text>
+<text x='176.83' y='344.16' text-anchor='end' style='font-size: 13.94px; font-weight: bold;fill: #BA5000; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='58.22px' lengthAdjust='spacingAndGlyphs'>ASML  9.0%</text>
+<text x='546.33' y='215.82' style='font-size: 13.94px; font-weight: bold;fill: #087638; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='127.18px' lengthAdjust='spacingAndGlyphs'>NVIDIA  46.7%  (+42.1 pp)</text>
+<text x='546.33' y='370.92' style='font-size: 13.94px; font-weight: bold;fill: #BD142F; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='101.15px' lengthAdjust='spacingAndGlyphs'>AMD  7.5%  (−0.1 pp)</text>
+<text x='546.33' y='337.19' style='font-size: 13.94px; font-weight: bold;fill: #1549B2; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='113.34px' lengthAdjust='spacingAndGlyphs'>Intel  11.4%  (−50.7 pp)</text>
+<text x='546.33' y='290.04' style='font-size: 13.94px; font-weight: bold;fill: #6924AA; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='115.62px' lengthAdjust='spacingAndGlyphs'>TSMC  26.4%  (+9.7 pp)</text>
+<text x='546.33' y='354.06' style='font-size: 13.94px; font-weight: bold;fill: #BA5000; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='104.94px' lengthAdjust='spacingAndGlyphs'>ASML  8.0%  (−1.1 pp)</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3MzcuMjh8MC4wMHw0OTEuNTI=)'>
+<text x='78.18' y='387.30' text-anchor='end' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='18.37px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='78.18' y='313.98' text-anchor='end' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='24.41px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='78.18' y='240.66' text-anchor='end' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='24.60px' lengthAdjust='spacingAndGlyphs'>40%</text>
+<text x='78.18' y='167.33' text-anchor='end' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='24.52px' lengthAdjust='spacingAndGlyphs'>60%</text>
+<text x='78.18' y='94.01' text-anchor='end' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='24.70px' lengthAdjust='spacingAndGlyphs'>80%</text>
+<polyline points='84.46,382.05 707.39,382.05 ' style='stroke-width: 1.07; stroke: #545C65; stroke-linecap: butt;' />
+<text x='195.78' y='400.22' text-anchor='middle' style='font-size: 17.00px; font-weight: bold;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='24.81px' lengthAdjust='spacingAndGlyphs'>2011</text>
+<text x='527.38' y='400.22' text-anchor='middle' style='font-size: 17.00px; font-weight: bold;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='30.06px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text transform='translate(40.39,232.47) rotate(-90)' text-anchor='middle' style='font-size: 15.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='108.14px' lengthAdjust='spacingAndGlyphs'>Share of revenue (%)</text>
+<text x='29.89' y='61.42' style='font-size: 17.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='371.44px' lengthAdjust='spacingAndGlyphs'>Share of the five companies’ combined revenue in 2011 and 2025</text>
+<text x='29.89' y='36.13' style='font-size: 26.00px; font-weight: bold;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='471.15px' lengthAdjust='spacingAndGlyphs'>Revenue shares of five semiconductor companies</text>
+<text x='29.89' y='426.12' style='font-size: 12.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='380.62px' lengthAdjust='spacingAndGlyphs'>Note: Figures in parentheses show changes in percentage points, calculated before rounding.</text>
+<text x='29.89' y='450.60' style='font-size: 12.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='294.24px' lengthAdjust='spacingAndGlyphs'>Sources: Annual reports and financial statements of the five companies.</text>
+<text x='29.89' y='475.08' style='font-size: 12.00px;fill: #161D24; font-family: "Barlow Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;' textLength='554.70px' lengthAdjust='spacingAndGlyphs'>NVIDIA reports fiscal years ending in late January; each fiscal year is assigned to the calendar year it mostly covers (2025 = fiscal 2026).</text>
+</g>
+</svg>
